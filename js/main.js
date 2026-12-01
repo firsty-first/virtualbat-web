@@ -24,10 +24,3 @@ import('./hero.js').then((m) => m.initHero()).catch((err) => {
   const h = document.getElementById('stageHint'); if (h) h.hidden = true;
 });
 
-// sign-up isn't wired to a backend yet
-const joinBtn = document.getElementById('joinBtn');
-joinBtn.addEventListener('click', (e) => {
-  e.preventDefault();
-  joinBtn.textContent = 'List opens soon';
-  joinBtn.setAttribute('aria-disabled', 'true');
-});

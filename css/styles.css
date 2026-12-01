@@ -250,6 +250,10 @@ th { color: var(--ink-3); font-weight: 500; position: sticky; top: 0; background
 .join-card { display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; padding: clamp(32px, 5vw, 64px); border-radius: 32px; border: 1px solid rgba(200,241,105,.25); position: relative; overflow: hidden;
   background: radial-gradient(60% 120% at 100% 0, rgba(200,241,105,.2), transparent 60%), radial-gradient(50% 100% at 0 100%, rgba(120,190,255,.1), transparent 60%), var(--surface-1); }
 .join-card h2 { margin-top: 12px; }
+.join-act { display: grid; gap: 12px; flex: 1 1 380px; max-width: 520px; }
+.join-form { width: 100%; min-height: 300px; border: 0; border-radius: 16px; background: transparent; }
+.join-note { font-size: 13px; color: var(--ink-3); }
+.join-note a { color: var(--accent); }
 .foot { border-top: 1px solid var(--line); padding: 28px 0; font-size: 14px; color: var(--ink-3); }
 .foot-in { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
