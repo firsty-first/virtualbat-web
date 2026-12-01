@@ -1,0 +1,6 @@
+# local tooling
+.codemie/
+_tmp/
+*.log
+.DS_Store
+Thumbs.db
