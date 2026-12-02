@@ -17,7 +17,8 @@ Then open http://localhost:8765.
 |---|---|
 | `index.html` | Page structure and copy |
 | `css/styles.css` | Theme tokens, layout, chart styling |
-| `js/hero.js` | three.js hero: the game's bat, a ball cycle, cursor swing, swept contact |
+| `js/hero.js` | three.js hero: a simulated 3D match (bowler, batter, fielders, ball) with a different shot each ball and drag-to-orbit |
+| `js/world.js` | Low-poly ground, stumps, floodlights and the blocky people used by the hero |
 | `js/shots.js` | Shot naming by direction and carry, plus the interactive swing dial |
 | `js/dashboard.js` | Arena dashboard; every number is generated in the browser from a seeded sim |
 | `assets/cricket_bat.glb` | Copied from the Godot game |

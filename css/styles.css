@@ -28,7 +28,11 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; --z: 1; zoom: var(--z); }
+/* the layout is built in px for a laptop; scale it up on big monitors so it doesn't sit small in the middle */
+@media (min-width: 1800px) { html { --z: 1.3; } }
+@media (min-width: 2300px) { html { --z: 1.65; } }
+@media (min-width: 3000px) { html { --z: 2.2; } }
 body {
   margin: 0; background: var(--bg); color: var(--ink);
   font-family: var(--font); font-size: 16px; line-height: 1.55;
@@ -67,7 +71,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .btn-ghost:hover { background: rgba(255,255,255,.07); box-shadow: none; }
 
 /* ---------- hero ---------- */
-.hero { position: relative; min-height: 100svh; padding: 110px 0 70px; display: flex; align-items: center; overflow: hidden; isolation: isolate; }
+.hero { position: relative; min-height: calc(100svh / var(--z)); padding: 110px 0 70px; display: flex; align-items: center; overflow: hidden; isolation: isolate; }
 .floodlights { position: absolute; inset: 0; z-index: -2;
   background:
     radial-gradient(60% 55% at 78% 8%, rgba(200,241,105,.20), transparent 62%),
@@ -104,7 +108,7 @@ h1 em::after { content: ""; position: absolute; left: 0; right: 0; bottom: .06em
 .proof li { display: flex; align-items: baseline; gap: 10px; color: var(--ink-3); font-size: 14px; max-width: 170px; }
 .proof b { font-size: 34px; color: var(--ink); letter-spacing: -.03em; line-height: 1; }
 
-.stage { position: relative; aspect-ratio: 1.12 / 1; max-height: 74vh; width: 100%; border-radius: 28px; overflow: hidden;
+.stage { position: relative; aspect-ratio: 1.12 / 1; max-height: calc(74vh / var(--z)); width: 100%; border-radius: 28px; overflow: hidden;
   background: radial-gradient(70% 60% at 50% 38%, rgba(200,241,105,.10), transparent 70%), linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01));
   border: 1px solid var(--line); box-shadow: 0 40px 100px -30px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.07);
   touch-action: pan-y; cursor: crosshair;
